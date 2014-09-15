@@ -1,7 +1,7 @@
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
 Version: 4.1.5.1
-Release: 13%{?dist}
+Release: 15%{?dist}
 Epoch: 2
 URL: http://pkg-shadow.alioth.debian.org/
 Source0: http://pkg-shadow.alioth.debian.org/releases/shadow-%{version}.tar.bz2
@@ -24,6 +24,9 @@ Patch14: shadow-4.1.5.1-default-range.patch
 Patch15: shadow-4.1.5.1-manfix.patch
 Patch16: shadow-4.1.5.1-crypt-null.patch
 Patch17: shadow-4.1.5.1-userdel-helpfix.patch
+Patch18: shadow-4.1.5.1-date-parsing.patch
+Patch19: shadow-4.1.5.1-ingroup.patch
+Patch20: shadow-4.1.5.1-move-home.patch
 
 License: BSD and GPLv2+
 Group: System Environment/Base
@@ -69,6 +72,9 @@ are used for managing group accounts.
 %patch15 -p1 -b .manfix
 %patch16 -p1 -b .crypt-null
 %patch17 -p1 -b .userdel
+%patch18 -p1 -b .date-parsing
+%patch19 -p1 -b .ingroup
+%patch20 -p1 -b .move-home
 
 iconv -f ISO88591 -t utf-8  doc/HOWTO > doc/HOWTO.utf8
 cp -f doc/HOWTO.utf8 doc/HOWTO
@@ -222,6 +228,16 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man8/vigr.8*
 
 %changelog
+* Wed Sep 10 2014 Tomas Mraz <tmraz@redhat.com> - 2:4.1.5.1-15
+- discard obsolete matchpathcon cache after semanage_commit()
+
+* Fri Aug 29 2014 Tomas Mraz <tmraz@redhat.com> - 2:4.1.5.1-14
+- label the newly created home dir correctly (#1077809)
+- mention that chage -d 0 forces password change (#1135010)
+- improve date parsing and error detecting in chage
+- avoid full group database scanning in newgrp in most common case
+- report error if usermod asked for moving homedir and it does not exist
+
 * Wed Feb 12 2014 Tomas Mraz <tmraz@redhat.com> - 2:4.1.5.1-13
 - clean up login.defs manpage
 - properly document userdel -f behavior
