@@ -1,7 +1,7 @@
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
 Version: 4.1.5.1
-Release: 15%{?dist}
+Release: 18%{?dist}
 Epoch: 2
 URL: http://pkg-shadow.alioth.debian.org/
 Source0: http://pkg-shadow.alioth.debian.org/releases/shadow-%{version}.tar.bz2
@@ -27,6 +27,7 @@ Patch17: shadow-4.1.5.1-userdel-helpfix.patch
 Patch18: shadow-4.1.5.1-date-parsing.patch
 Patch19: shadow-4.1.5.1-ingroup.patch
 Patch20: shadow-4.1.5.1-move-home.patch
+Patch21: shadow-4.1.5.1-audit-update.patch
 
 License: BSD and GPLv2+
 Group: System Environment/Base
@@ -75,6 +76,7 @@ are used for managing group accounts.
 %patch18 -p1 -b .date-parsing
 %patch19 -p1 -b .ingroup
 %patch20 -p1 -b .move-home
+%patch21 -p1 -b .audit-update
 
 iconv -f ISO88591 -t utf-8  doc/HOWTO > doc/HOWTO.utf8
 cp -f doc/HOWTO.utf8 doc/HOWTO
@@ -228,6 +230,13 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man8/vigr.8*
 
 %changelog
+* Tue Nov 25 2014 Tomáš Mráz <tmraz@redhat.com> - 2:4.1.5.1-18
+- properly audit modification of gshadow
+
+* Fri Oct 17 2014 Tomáš Mráz <tmraz@redhat.com> - 2:4.1.5.1-16
+- update auditing to cover more events and fix some incorrect audit
+  records - patch by Steve Grubb (#1151580)
+
 * Wed Sep 10 2014 Tomas Mraz <tmraz@redhat.com> - 2:4.1.5.1-15
 - discard obsolete matchpathcon cache after semanage_commit()
 
