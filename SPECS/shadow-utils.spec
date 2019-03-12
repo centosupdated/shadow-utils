@@ -1,7 +1,7 @@
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
 Version: 4.1.5.1
-Release: 25%{?dist}
+Release: 25%{?dist}.1
 Epoch: 2
 URL: http://pkg-shadow.alioth.debian.org/
 Source0: http://pkg-shadow.alioth.debian.org/releases/shadow-%{version}.tar.bz2
@@ -251,6 +251,10 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man8/vigr.8*
 
 %changelog
+* Fri Feb  1 2019 Tomáš Mráz <tmraz@redhat.com> - 2:4.1.5.1-25.1
+- re-allow all numeric usernames when SHADOW_ALLOW_ALL_NUMERIC_USER
+  environment variable is set (#1651450)
+
 * Tue Apr 24 2018 Tomáš Mráz <tmraz@redhat.com> - 2:4.1.5.1-25
 - prevent creating users ".." or "." or with all numeric usernames (#1373645)
 - raise limit for passwd and shadow entry length but also prevent
