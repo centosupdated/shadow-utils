@@ -1,6 +1,7 @@
-diff -up shadow-4.1.5.1/src/chgpasswd.c.selinux-perms shadow-4.1.5.1/src/chgpasswd.c
---- shadow-4.1.5.1/src/chgpasswd.c.selinux-perms	2016-05-04 13:44:55.633787764 +0200
-+++ shadow-4.1.5.1/src/chgpasswd.c	2016-05-30 12:01:30.421587253 +0200
+Index: shadow-4.5/src/chgpasswd.c
+===================================================================
+--- shadow-4.5.orig/src/chgpasswd.c
++++ shadow-4.5/src/chgpasswd.c
 @@ -39,6 +39,13 @@
  #include <pwd.h>
  #include <stdio.h>
@@ -131,7 +132,7 @@ diff -up shadow-4.1.5.1/src/chgpasswd.c.selinux-perms shadow-4.1.5.1/src/chgpass
  #ifdef SHADOWGRP
  	is_shadow_grp = sgr_file_present ();
  #endif
-@@ -533,6 +626,15 @@ int main (int argc, char **argv)
+@@ -536,6 +629,15 @@ int main (int argc, char **argv)
  			newgr.gr_passwd = cp;
  		}
  
@@ -147,9 +148,10 @@ diff -up shadow-4.1.5.1/src/chgpasswd.c.selinux-perms shadow-4.1.5.1/src/chgpass
  		/* 
  		 * The updated group file entry is then put back and will
  		 * be written to the group file later, after all the
-diff -up shadow-4.1.5.1/src/chpasswd.c.selinux-perms shadow-4.1.5.1/src/chpasswd.c
---- shadow-4.1.5.1/src/chpasswd.c.selinux-perms	2016-05-04 13:44:55.633787764 +0200
-+++ shadow-4.1.5.1/src/chpasswd.c	2016-05-30 12:01:42.877859957 +0200
+Index: shadow-4.5/src/chpasswd.c
+===================================================================
+--- shadow-4.5.orig/src/chpasswd.c
++++ shadow-4.5/src/chpasswd.c
 @@ -39,6 +39,13 @@
  #include <pwd.h>
  #include <stdio.h>
@@ -245,7 +247,7 @@ diff -up shadow-4.1.5.1/src/chpasswd.c.selinux-perms shadow-4.1.5.1/src/chpasswd
  #ifdef USE_PAM
  	if (!use_pam)
  #endif				/* USE_PAM */
-@@ -563,6 +635,11 @@ int main (int argc, char **argv)
+@@ -566,6 +638,11 @@ int main (int argc, char **argv)
  			newpw.pw_passwd = cp;
  		}
  
@@ -257,12 +259,13 @@ diff -up shadow-4.1.5.1/src/chpasswd.c.selinux-perms shadow-4.1.5.1/src/chpasswd
  		/* 
  		 * The updated password file entry is then put back and will
  		 * be written to the password file later, after all the
-diff -up shadow-4.1.5.1/src/Makefile.am.selinux-perms shadow-4.1.5.1/src/Makefile.am
---- shadow-4.1.5.1/src/Makefile.am.selinux-perms	2016-05-04 13:44:55.647788082 +0200
-+++ shadow-4.1.5.1/src/Makefile.am	2016-05-27 16:04:49.446582632 +0200
-@@ -79,9 +79,9 @@ endif
- 
- chage_LDADD    = $(LDADD) $(LIBPAM_SUID) $(LIBAUDIT) $(LIBSELINUX)
+Index: shadow-4.5/src/Makefile.am
+===================================================================
+--- shadow-4.5.orig/src/Makefile.am
++++ shadow-4.5/src/Makefile.am
+@@ -87,9 +87,9 @@ chage_LDADD    = $(LDADD) $(LIBPAM_SUID)
+ newuidmap_LDADD    = $(LDADD) $(LIBSELINUX)
+ newgidmap_LDADD    = $(LDADD) $(LIBSELINUX)
  chfn_LDADD     = $(LDADD) $(LIBPAM) $(LIBSELINUX) $(LIBCRYPT_NOPAM) $(LIBSKEY) $(LIBMD)
 -chgpasswd_LDADD = $(LDADD) $(LIBPAM_SUID) $(LIBSELINUX) $(LIBCRYPT)
 +chgpasswd_LDADD = $(LDADD) $(LIBPAM_SUID) $(LIBSELINUX) $(LIBAUDIT) $(LIBCRYPT)
@@ -270,20 +273,5 @@ diff -up shadow-4.1.5.1/src/Makefile.am.selinux-perms shadow-4.1.5.1/src/Makefil
 -chpasswd_LDADD = $(LDADD) $(LIBPAM) $(LIBSELINUX) $(LIBCRYPT)
 +chpasswd_LDADD = $(LDADD) $(LIBPAM) $(LIBSELINUX) $(LIBAUDIT) $(LIBCRYPT)
  gpasswd_LDADD  = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBCRYPT)
- groupadd_LDADD = $(LDADD) $(LIBPAM_SUID) $(LIBAUDIT) $(LIBSELINUX)
- groupdel_LDADD = $(LDADD) $(LIBPAM_SUID) $(LIBAUDIT) $(LIBSELINUX)
-diff -up shadow-4.1.5.1/src/Makefile.in.selinux-perms shadow-4.1.5.1/src/Makefile.in
---- shadow-4.1.5.1/src/Makefile.in.selinux-perms	2016-05-04 13:44:55.647788082 +0200
-+++ shadow-4.1.5.1/src/Makefile.in	2016-05-27 16:04:49.447582654 +0200
-@@ -437,9 +437,9 @@ AM_CPPFLAGS = -DLOCALEDIR=\"$(datadir)/l
- @USE_PAM_TRUE@LIBCRYPT_NOPAM = 
- chage_LDADD = $(LDADD) $(LIBPAM_SUID) $(LIBAUDIT) $(LIBSELINUX)
- chfn_LDADD = $(LDADD) $(LIBPAM) $(LIBSELINUX) $(LIBCRYPT_NOPAM) $(LIBSKEY) $(LIBMD)
--chgpasswd_LDADD = $(LDADD) $(LIBPAM_SUID) $(LIBSELINUX) $(LIBCRYPT)
-+chgpasswd_LDADD = $(LDADD) $(LIBPAM_SUID) $(LIBSELINUX) $(LIBAUDIT) $(LIBCRYPT)
- chsh_LDADD = $(LDADD) $(LIBPAM) $(LIBSELINUX) $(LIBCRYPT_NOPAM) $(LIBSKEY) $(LIBMD)
--chpasswd_LDADD = $(LDADD) $(LIBPAM) $(LIBSELINUX) $(LIBCRYPT)
-+chpasswd_LDADD = $(LDADD) $(LIBPAM) $(LIBSELINUX) $(LIBAUDIT) $(LIBCRYPT)
- gpasswd_LDADD = $(LDADD) $(LIBAUDIT) $(LIBSELINUX) $(LIBCRYPT)
  groupadd_LDADD = $(LDADD) $(LIBPAM_SUID) $(LIBAUDIT) $(LIBSELINUX)
  groupdel_LDADD = $(LDADD) $(LIBPAM_SUID) $(LIBAUDIT) $(LIBSELINUX)
