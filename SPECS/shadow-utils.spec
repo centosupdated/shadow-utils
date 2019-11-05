@@ -1,7 +1,7 @@
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
 Version: 4.6
-Release: 7%{?dist}
+Release: 8%{?dist}
 Epoch: 2
 URL: http://pkg-shadow.alioth.debian.org/
 Source0: https://github.com/shadow-maint/shadow/releases/download/%{version}/shadow-%{version}.tar.xz
@@ -35,6 +35,8 @@ Patch36: shadow-4.6-use-itstool.patch
 Patch37: shadow-4.6-sssd-flush.patch
 Patch38: shadow-4.6-sysugid-min-limit.patch
 Patch39: shadow-4.6-chgrp-guard.patch
+Patch40: shadow-4.6-ignore-login-prompt.patch
+Patch41: shadow-4.6-use-lckpwdf.patch
 
 License: BSD and GPLv2+
 Group: System Environment/Base
@@ -92,11 +94,16 @@ are used for managing group accounts.
 %patch37 -p1 -b .sssd-flush
 %patch38 -p1 -b .sysugid-min-limit
 %patch39 -p1 -b .chgrp-guard
+%patch40 -p1 -b .login-prompt
+%patch41 -p1 -b .use-lckpwdf
 
 iconv -f ISO88591 -t utf-8  doc/HOWTO > doc/HOWTO.utf8
 cp -f doc/HOWTO.utf8 doc/HOWTO
 
 cp -a %{SOURCE4} %{SOURCE5} .
+
+# Force regeneration of getdate.c
+rm libmisc/getdate.c
 
 %build
 %ifarch sparc64
@@ -243,6 +250,18 @@ done
 %{_mandir}/man8/vigr.8*
 
 %changelog
+* Fri Jun  7 2019 Tomáš Mráz <tmraz@redhat.com> - 2:4.6-8
+- properly audit group password change
+- do not add uid of a new (not yet added) user to the audit message
+- use lckpwdf() again to disable concurrent edits of databases by
+  other applications
+- clarify chage manual page in regards to shadow and passwd
+  inconsistency
+- fix minor issues in groupadd and login.defs manual pages
+- Ignore LOGIN_PLAIN_PROMPT variable in login.defs
+- force regeneration of getdate.c otherwise the date parsing fix
+  is not applied
+
 * Tue Dec 18 2018 Tomáš Mráz <tmraz@redhat.com> - 2:4.6-7
 - usermod: guard against unsafe change of ownership of
   special home directories
