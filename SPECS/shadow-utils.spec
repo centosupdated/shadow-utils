@@ -1,7 +1,7 @@
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
 Version: 4.6
-Release: 10%{?dist}
+Release: 11%{?dist}
 Epoch: 2
 URL: http://pkg-shadow.alioth.debian.org/
 Source0: https://github.com/shadow-maint/shadow/releases/download/%{version}/shadow-%{version}.tar.xz
@@ -259,6 +259,9 @@ done
 %{_mandir}/man8/vigr.8*
 
 %changelog
+* Fri Aug  7 2020 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.6-11
+- change UMASK value and add HOME_MODE in login.defs (#1777718)
+
 * Tue May  5 2020 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.6-10
 - check only local groups when adding new supplementary groups to a user
 
