@@ -1,7 +1,7 @@
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
 Version: 4.6
-Release: 8%{?dist}
+Release: 11%{?dist}
 Epoch: 2
 URL: http://pkg-shadow.alioth.debian.org/
 Source0: https://github.com/shadow-maint/shadow/releases/download/%{version}/shadow-%{version}.tar.xz
@@ -37,6 +37,12 @@ Patch38: shadow-4.6-sysugid-min-limit.patch
 Patch39: shadow-4.6-chgrp-guard.patch
 Patch40: shadow-4.6-ignore-login-prompt.patch
 Patch41: shadow-4.6-use-lckpwdf.patch
+# Upstreamed
+Patch42: shadow-4.6-regular-user.patch
+# Upstreamed
+Patch43: shadow-4.6-home_mode-directive.patch
+# Upstreamed
+Patch44: shadow-4.6-check-local-groups.patch
 
 License: BSD and GPLv2+
 Group: System Environment/Base
@@ -96,6 +102,9 @@ are used for managing group accounts.
 %patch39 -p1 -b .chgrp-guard
 %patch40 -p1 -b .login-prompt
 %patch41 -p1 -b .use-lckpwdf
+%patch42 -p1 -b .regular-user
+%patch43 -p1 -b .home_mode-directive
+%patch44 -p1 -b .check-local-groups
 
 iconv -f ISO88591 -t utf-8  doc/HOWTO > doc/HOWTO.utf8
 cp -f doc/HOWTO.utf8 doc/HOWTO
@@ -250,6 +259,16 @@ done
 %{_mandir}/man8/vigr.8*
 
 %changelog
+* Fri Aug  7 2020 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.6-11
+- change UMASK value and add HOME_MODE in login.defs (#1777718)
+
+* Tue May  5 2020 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.6-10
+- check only local groups when adding new supplementary groups to a user
+
+* Fri Apr 17 2020 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.6-9
+- do not mistake a regular user process for a namespaced one (#1788696)
+- add HOME_MODE support in login.defs (#1777718)
+
 * Fri Jun  7 2019 Tomáš Mráz <tmraz@redhat.com> - 2:4.6-8
 - properly audit group password change
 - do not add uid of a new (not yet added) user to the audit message
