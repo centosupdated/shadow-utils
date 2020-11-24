@@ -1,13 +1,9 @@
-Index: shadow-4.5/libmisc/chkname.c
-===================================================================
---- shadow-4.5.orig/libmisc/chkname.c
-+++ shadow-4.5/libmisc/chkname.c
-@@ -47,27 +47,46 @@
- #include "chkname.h"
- 
+diff -up shadow-4.6/libmisc/chkname.c.goodname shadow-4.6/libmisc/chkname.c
+--- shadow-4.6/libmisc/chkname.c.goodname	2020-10-23 12:50:47.202529031 +0200
++++ shadow-4.6/libmisc/chkname.c	2020-10-23 12:54:54.604692559 +0200
+@@ -49,25 +49,44 @@
  static bool is_valid_name (const char *name)
--{
-+{      
+ {
  	/*
 -	 * User/group names must match [a-z_][a-z0-9_-]*[$]
 -	 */
@@ -60,11 +56,10 @@ Index: shadow-4.5/libmisc/chkname.c
  }
  
  bool is_valid_user_name (const char *name)
-Index: shadow-4.5/man/groupadd.8.xml
-===================================================================
---- shadow-4.5.orig/man/groupadd.8.xml
-+++ shadow-4.5/man/groupadd.8.xml
-@@ -256,10 +256,14 @@
+diff -up shadow-4.6/man/groupadd.8.xml.goodname shadow-4.6/man/groupadd.8.xml
+--- shadow-4.6/man/groupadd.8.xml.goodname	2018-04-29 18:42:37.000000000 +0200
++++ shadow-4.6/man/groupadd.8.xml	2020-10-23 12:50:47.202529031 +0200
+@@ -273,10 +273,14 @@
     <refsect1 id='caveats'>
       <title>CAVEATS</title>
       <para>
@@ -72,22 +67,21 @@ Index: shadow-4.5/man/groupadd.8.xml
 -       followed by lower case letters, digits, underscores, or dashes.
 -       They can end with a dollar sign.
 -       In regular expression terms: [a-z_][a-z0-9_-]*[$]?
-+       Groupnames may contain only lower and upper case letters, digits,
-+       underscores, or dashes. They can end with a dollar sign.
++       Groupnames may begin with lower and upper case letters, digits,
++       underscores, or periods. They may continue with all the aforementioned
++       characters, or dashes. Finally, they can end with a dollar sign.
 +
-+       Dashes are not allowed at the beginning of the groupname.
-+       Fully numeric groupnames and groupnames . or .. are
-+       also disallowed.
++       Fully numeric groupnames and groupnames containing only . or .. are
++       disallowed.
 +
 +       In regular expression terms: [a-zA-Z0-9_.][a-zA-Z0-9_.-]*[$]?
       </para>
       <para>
         Groupnames may only be up to &GROUP_NAME_MAX_LENGTH; characters long.
-Index: shadow-4.5/man/useradd.8.xml
-===================================================================
---- shadow-4.5.orig/man/useradd.8.xml
-+++ shadow-4.5/man/useradd.8.xml
-@@ -633,10 +633,16 @@
+diff -up shadow-4.6/man/useradd.8.xml.goodname shadow-4.6/man/useradd.8.xml
+--- shadow-4.6/man/useradd.8.xml.goodname	2018-04-29 18:42:37.000000000 +0200
++++ shadow-4.6/man/useradd.8.xml	2020-10-23 12:50:47.202529031 +0200
+@@ -650,10 +650,16 @@
      </para>
  
      <para>
@@ -95,12 +89,12 @@ Index: shadow-4.5/man/useradd.8.xml
 -      followed by lower case letters, digits, underscores, or dashes.
 -      They can end with a dollar sign.
 -      In regular expression terms: [a-z_][a-z0-9_-]*[$]?
-+      Usernames may contain only lower and upper case letters, digits,
-+      underscores, or dashes. They can end with a dollar sign.
++      Usernames may begin with lower and upper case letters, digits,
++      underscores, or periods. They may continue with all the aforementioned
++      characters, or dashes. Finally, they can end with a dollar sign.
 +
-+      Dashes are not allowed at the beginning of the username.
-+      Fully numeric usernames and usernames . or .. are
-+      also disallowed. It is not recommended to use usernames beginning
++      Fully numeric usernames and usernames containing only . or .. are
++      disallowed. It is not recommended to use usernames beginning
 +      with . character as their home directories will be hidden in
 +      the <command>ls</command> output.
 +
