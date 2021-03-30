@@ -1,7 +1,6 @@
-Index: shadow-4.5/man/groupmems.8.xml
-===================================================================
---- shadow-4.5.orig/man/groupmems.8.xml
-+++ shadow-4.5/man/groupmems.8.xml
+diff -up shadow-4.6/man/groupmems.8.xml.manfix shadow-4.6/man/groupmems.8.xml
+--- shadow-4.6/man/groupmems.8.xml.manfix	2018-04-29 18:42:37.000000000 +0200
++++ shadow-4.6/man/groupmems.8.xml	2020-10-23 13:15:24.105387634 +0200
 @@ -179,20 +179,10 @@
    <refsect1 id='setup'>
      <title>SETUP</title>
@@ -26,10 +25,9 @@ Index: shadow-4.5/man/groupmems.8.xml
    </refsect1>
  
    <refsect1 id='configuration'>
-Index: shadow-4.5/man/chage.1.xml
-===================================================================
---- shadow-4.5.orig/man/chage.1.xml
-+++ shadow-4.5/man/chage.1.xml
+diff -up shadow-4.6/man/chage.1.xml.manfix shadow-4.6/man/chage.1.xml
+--- shadow-4.6/man/chage.1.xml.manfix	2018-04-29 18:42:37.000000000 +0200
++++ shadow-4.6/man/chage.1.xml	2020-10-23 13:15:24.105387634 +0200
 @@ -102,6 +102,9 @@
  	    Set the number of days since January 1st, 1970 when the password
  	    was last changed. The date may also be expressed in the format
@@ -73,11 +71,10 @@ Index: shadow-4.5/man/chage.1.xml
      <para>The <command>chage</command> command is restricted to the root
        user, except for the <option>-l</option> option, which may be used by
        an unprivileged user to determine when their password or account is due
-Index: shadow-4.5/man/ja/man5/login.defs.5
-===================================================================
---- shadow-4.5.orig/man/ja/man5/login.defs.5
-+++ shadow-4.5/man/ja/man5/login.defs.5
-@@ -147,10 +147,6 @@ PASS_MAX_DAYS, PASS_MIN_DAYS, PASS_WARN_
+diff -up shadow-4.6/man/ja/man5/login.defs.5.manfix shadow-4.6/man/ja/man5/login.defs.5
+--- shadow-4.6/man/ja/man5/login.defs.5.manfix	2018-04-29 18:42:37.000000000 +0200
++++ shadow-4.6/man/ja/man5/login.defs.5	2020-10-23 13:15:24.106387639 +0200
+@@ -147,10 +147,6 @@ 以下の参照表は、
  shadow パスワード機能のどのプログラムが
  どのパラメータを使用するかを示したものである。
  .na
@@ -88,11 +85,10 @@ Index: shadow-4.5/man/ja/man5/login.defs.5
  .IP groupadd 12
  GID_MAX GID_MIN
  .IP newusers 12
-Index: shadow-4.5/man/login.defs.5.xml
-===================================================================
---- shadow-4.5.orig/man/login.defs.5.xml
-+++ shadow-4.5/man/login.defs.5.xml
-@@ -162,6 +162,17 @@
+diff -up shadow-4.6/man/login.defs.5.xml.manfix shadow-4.6/man/login.defs.5.xml
+--- shadow-4.6/man/login.defs.5.xml.manfix	2018-04-29 18:42:37.000000000 +0200
++++ shadow-4.6/man/login.defs.5.xml	2020-10-23 13:15:43.280475188 +0200
+@@ -162,6 +162,27 @@
        long numeric parameters is machine-dependent.
      </para>
  
@@ -107,10 +103,20 @@ Index: shadow-4.5/man/login.defs.5.xml
 +      pam(8) for more information.
 +    </para>
 +
++    <para>
++      Please also take into account that this man page is generic and some of
++      the options may be unsupported by currently installed tools. In case of
++      doubt check <xref linkend="cross_references"/> and
++      <xref linkend="see_also"/>. For example see
++      <citerefentry><refentrytitle>login</refentrytitle>
++      <manvolnum>1</manvolnum></citerefentry> for login specific options such
++      as <emphasis>LOGIN_STRING</emphasis>.
++    </para>
++
      <para>The following configuration items are provided:</para>
  
      <variablelist remap='IP'>
-@@ -252,16 +263,6 @@
+@@ -252,16 +273,6 @@
  	</listitem>
        </varlistentry>
        <varlistentry>
@@ -127,7 +133,7 @@ Index: shadow-4.5/man/login.defs.5.xml
  	<term>chgpasswd</term>
  	<listitem>
  	  <para>
-@@ -282,14 +283,6 @@
+@@ -282,14 +293,6 @@
  	  </para>
  	</listitem>
        </varlistentry>
@@ -142,7 +148,7 @@ Index: shadow-4.5/man/login.defs.5.xml
        <!-- expiry: no variables (CONSOLE_GROUPS linked, but not used) -->
        <!-- faillog: no variables -->
        <varlistentry>
-@@ -350,34 +343,6 @@
+@@ -350,34 +353,6 @@
        </varlistentry>
        <!-- id: no variables -->
        <!-- lastlog: no variables -->
@@ -177,7 +183,7 @@ Index: shadow-4.5/man/login.defs.5.xml
        <!-- logoutd: no variables -->
        <varlistentry>
  	<term>newgrp / sg</term>
-@@ -405,17 +370,6 @@
+@@ -405,17 +380,6 @@
  	</listitem>
        </varlistentry>
        <!-- nologin: no variables -->
@@ -195,7 +201,7 @@ Index: shadow-4.5/man/login.defs.5.xml
        <varlistentry>
  	<term>pwck</term>
  	<listitem>
-@@ -442,32 +396,6 @@
+@@ -442,32 +406,6 @@
  	  </para>
  	</listitem>
        </varlistentry>
@@ -228,10 +234,9 @@ Index: shadow-4.5/man/login.defs.5.xml
        <varlistentry>
  	<term>useradd</term>
  	<listitem>
-Index: shadow-4.5/man/shadow.5.xml
-===================================================================
---- shadow-4.5.orig/man/shadow.5.xml
-+++ shadow-4.5/man/shadow.5.xml
+diff -up shadow-4.6/man/shadow.5.xml.manfix shadow-4.6/man/shadow.5.xml
+--- shadow-4.6/man/shadow.5.xml.manfix	2018-04-29 18:42:37.000000000 +0200
++++ shadow-4.6/man/shadow.5.xml	2020-10-23 13:15:24.106387639 +0200
 @@ -129,7 +129,7 @@
  	<listitem>
  	  <para>
@@ -261,10 +266,9 @@ Index: shadow-4.5/man/shadow.5.xml
  	  </para>
  	  <para>
  	    Note that an account expiration differs from a password
-Index: shadow-4.5/man/useradd.8.xml
-===================================================================
---- shadow-4.5.orig/man/useradd.8.xml
-+++ shadow-4.5/man/useradd.8.xml
+diff -up shadow-4.6/man/useradd.8.xml.manfix shadow-4.6/man/useradd.8.xml
+--- shadow-4.6/man/useradd.8.xml.manfix	2020-10-23 13:15:24.100387611 +0200
++++ shadow-4.6/man/useradd.8.xml	2020-10-23 13:15:24.106387639 +0200
 @@ -347,6 +347,11 @@
  	    <option>CREATE_HOME</option> is not enabled, no home
  	    directories are created.
@@ -277,10 +281,9 @@ Index: shadow-4.5/man/useradd.8.xml
  	</listitem>
        </varlistentry>
        <varlistentry>
-Index: shadow-4.5/man/usermod.8.xml
-===================================================================
---- shadow-4.5.orig/man/usermod.8.xml
-+++ shadow-4.5/man/usermod.8.xml
+diff -up shadow-4.6/man/usermod.8.xml.manfix shadow-4.6/man/usermod.8.xml
+--- shadow-4.6/man/usermod.8.xml.manfix	2018-04-29 18:42:37.000000000 +0200
++++ shadow-4.6/man/usermod.8.xml	2020-10-23 13:15:24.106387639 +0200
 @@ -132,7 +132,8 @@
  	    If the <option>-m</option>
  	    option is given, the contents of the current home directory will
@@ -301,10 +304,9 @@ Index: shadow-4.5/man/usermod.8.xml
  	  </para>
  	  <para>
  	    This option is only valid in combination with the
-diff --git a/man/login.defs.d/SUB_GID_COUNT.xml b/man/login.defs.d/SUB_GID_COUNT.xml
-index 01ace007..93fe7421 100644
---- a/man/login.defs.d/SUB_GID_COUNT.xml
-+++ b/man/login.defs.d/SUB_GID_COUNT.xml
+diff -up shadow-4.6/man/login.defs.d/SUB_GID_COUNT.xml.manfix shadow-4.6/man/login.defs.d/SUB_GID_COUNT.xml
+--- shadow-4.6/man/login.defs.d/SUB_GID_COUNT.xml.manfix	2018-04-29 18:42:37.000000000 +0200
++++ shadow-4.6/man/login.defs.d/SUB_GID_COUNT.xml	2020-10-23 13:15:24.106387639 +0200
 @@ -42,7 +42,7 @@
      <para>
        The default values for <option>SUB_GID_MIN</option>,
@@ -314,10 +316,9 @@ index 01ace007..93fe7421 100644
      </para>
    </listitem>
  </varlistentry>
-diff --git a/man/login.defs.d/SUB_UID_COUNT.xml b/man/login.defs.d/SUB_UID_COUNT.xml
-index 5ad812f7..516417b7 100644
---- a/man/login.defs.d/SUB_UID_COUNT.xml
-+++ b/man/login.defs.d/SUB_UID_COUNT.xml
+diff -up shadow-4.6/man/login.defs.d/SUB_UID_COUNT.xml.manfix shadow-4.6/man/login.defs.d/SUB_UID_COUNT.xml
+--- shadow-4.6/man/login.defs.d/SUB_UID_COUNT.xml.manfix	2018-04-29 18:42:37.000000000 +0200
++++ shadow-4.6/man/login.defs.d/SUB_UID_COUNT.xml	2020-10-23 13:15:24.106387639 +0200
 @@ -42,7 +42,7 @@
      <para>
        The default values for <option>SUB_UID_MIN</option>,
@@ -328,9 +329,9 @@ index 5ad812f7..516417b7 100644
    </listitem>
  </varlistentry>
 diff -up shadow-4.6/man/groupadd.8.xml.manfix shadow-4.6/man/groupadd.8.xml
---- shadow-4.6/man/groupadd.8.xml.manfix	2019-04-02 16:35:52.096637444 +0200
-+++ shadow-4.6/man/groupadd.8.xml	2019-06-07 14:23:57.477602106 +0200
-@@ -320,13 +320,13 @@
+--- shadow-4.6/man/groupadd.8.xml.manfix	2020-10-23 13:15:24.100387611 +0200
++++ shadow-4.6/man/groupadd.8.xml	2020-10-23 13:15:24.106387639 +0200
+@@ -322,13 +322,13 @@
  	<varlistentry>
  	  <term><replaceable>4</replaceable></term>
  	  <listitem>
@@ -346,4 +347,3 @@ diff -up shadow-4.6/man/groupadd.8.xml.manfix shadow-4.6/man/groupadd.8.xml
  	  </listitem>
  	</varlistentry>
  	<varlistentry>
-
