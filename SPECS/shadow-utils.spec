@@ -1,7 +1,7 @@
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
 Version: 4.6
-Release: 11%{?dist}
+Release: 12%{?dist}
 Epoch: 2
 URL: http://pkg-shadow.alioth.debian.org/
 Source0: https://github.com/shadow-maint/shadow/releases/download/%{version}/shadow-%{version}.tar.xz
@@ -11,13 +11,13 @@ Source3: shadow-utils.login.defs
 Source4: shadow-bsd.txt
 Source5: https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
 Patch0: shadow-4.6-redhat.patch
-Patch1: shadow-4.5-goodname.patch
+Patch1: shadow-4.6-goodname.patch
 Patch2: shadow-4.1.5.1-info-parent-dir.patch
 Patch6: shadow-4.6-selinux.patch
 Patch10: shadow-4.6-orig-context.patch
 Patch11: shadow-4.1.5.1-logmsg.patch
 Patch14: shadow-4.1.5.1-default-range.patch
-Patch15: shadow-4.3.1-manfix.patch
+Patch15: shadow-4.6-manfix.patch
 Patch17: shadow-4.1.5.1-userdel-helpfix.patch
 Patch19: shadow-4.2.1-date-parsing.patch
 Patch21: shadow-4.6-move-home.patch
@@ -43,6 +43,8 @@ Patch42: shadow-4.6-regular-user.patch
 Patch43: shadow-4.6-home_mode-directive.patch
 # Upstreamed
 Patch44: shadow-4.6-check-local-groups.patch
+# https://github.com/shadow-maint/shadow/commit/e84df9e163e133eb11a2728024ff3e3440592cf8
+Patch45: shadow-4.6-sssd-redirect-warning.patch
 
 License: BSD and GPLv2+
 Group: System Environment/Base
@@ -105,6 +107,7 @@ are used for managing group accounts.
 %patch42 -p1 -b .regular-user
 %patch43 -p1 -b .home_mode-directive
 %patch44 -p1 -b .check-local-groups
+%patch45 -p1 -b .sssd-redirect-warning
 
 iconv -f ISO88591 -t utf-8  doc/HOWTO > doc/HOWTO.utf8
 cp -f doc/HOWTO.utf8 doc/HOWTO
@@ -259,6 +262,11 @@ done
 %{_mandir}/man8/vigr.8*
 
 %changelog
+* Fri Oct 23 2020 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.6-12
+- lib/sssd: redirect warning message to file (#1749001)
+- useradd: clarify valid usernames/groupnames (#1869432)
+- login.defs: link login specific information to its own package (#1804766)
+
 * Fri Aug  7 2020 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.6-11
 - change UMASK value and add HOME_MODE in login.defs (#1777718)
 
