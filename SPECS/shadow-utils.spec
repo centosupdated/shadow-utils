@@ -1,7 +1,7 @@
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
 Version: 4.6
-Release: 12%{?dist}
+Release: 13%{?dist}
 Epoch: 2
 URL: http://pkg-shadow.alioth.debian.org/
 Source0: https://github.com/shadow-maint/shadow/releases/download/%{version}/shadow-%{version}.tar.xz
@@ -45,6 +45,8 @@ Patch43: shadow-4.6-home_mode-directive.patch
 Patch44: shadow-4.6-check-local-groups.patch
 # https://github.com/shadow-maint/shadow/commit/e84df9e163e133eb11a2728024ff3e3440592cf8
 Patch45: shadow-4.6-sssd-redirect-warning.patch
+# Unused option in Fedora/RHEL - non upstreamable
+Patch46: shadow-4.6-remove-login-string-references.patch
 
 License: BSD and GPLv2+
 Group: System Environment/Base
@@ -108,6 +110,7 @@ are used for managing group accounts.
 %patch43 -p1 -b .home_mode-directive
 %patch44 -p1 -b .check-local-groups
 %patch45 -p1 -b .sssd-redirect-warning
+%patch46 -p1 -b .remove-login-string-references
 
 iconv -f ISO88591 -t utf-8  doc/HOWTO > doc/HOWTO.utf8
 cp -f doc/HOWTO.utf8 doc/HOWTO
@@ -262,6 +265,9 @@ done
 %{_mandir}/man8/vigr.8*
 
 %changelog
+* Mon May  3 2021 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.6-13
+- man: Remove references to LOGIN_STRING in login.defs (#1884702)
+
 * Fri Oct 23 2020 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.6-12
 - lib/sssd: redirect warning message to file (#1749001)
 - useradd: clarify valid usernames/groupnames (#1869432)
