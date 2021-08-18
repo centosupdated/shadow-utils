@@ -1,7 +1,7 @@
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
 Version: 4.6
-Release: 13%{?dist}
+Release: 14%{?dist}
 Epoch: 2
 URL: http://pkg-shadow.alioth.debian.org/
 Source0: https://github.com/shadow-maint/shadow/releases/download/%{version}/shadow-%{version}.tar.xz
@@ -47,6 +47,8 @@ Patch44: shadow-4.6-check-local-groups.patch
 Patch45: shadow-4.6-sssd-redirect-warning.patch
 # Unused option in Fedora/RHEL - non upstreamable
 Patch46: shadow-4.6-remove-login-string-references.patch
+# https://github.com/shadow-maint/shadow/commit/e481437ab9ebe9a8bf8fbaabe986d42b2f765991
+Patch47: shadow-4.6-usermod-allow-all-group-types.patch
 
 License: BSD and GPLv2+
 Group: System Environment/Base
@@ -111,6 +113,7 @@ are used for managing group accounts.
 %patch44 -p1 -b .check-local-groups
 %patch45 -p1 -b .sssd-redirect-warning
 %patch46 -p1 -b .remove-login-string-references
+%patch47 -p1 -b .usermod-allow-all-group-types
 
 iconv -f ISO88591 -t utf-8  doc/HOWTO > doc/HOWTO.utf8
 cp -f doc/HOWTO.utf8 doc/HOWTO
@@ -265,6 +268,9 @@ done
 %{_mandir}/man8/vigr.8*
 
 %changelog
+* Thu Aug 12 2021 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.6-14
+- usermod: allow all group types with -G option (#1967641)
+
 * Mon May  3 2021 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.6-13
 - man: Remove references to LOGIN_STRING in login.defs (#1884702)
 
