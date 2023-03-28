@@ -1,7 +1,7 @@
 Summary: Utilities for managing accounts and shadow password files
 Name: shadow-utils
 Version: 4.9
-Release: 5%{?dist}
+Release: 6%{?dist}
 Epoch: 2
 License: BSD and GPLv2+
 URL: https://github.com/shadow-maint/shadow
@@ -71,6 +71,9 @@ Patch24: shadow-4.9-groupdel-fix-sigsegv-when-passwd-does-not-exist.patch
 Patch25: shadow-4.9-useradd-modify-check-ID-range-for-system-users.patch
 # https://github.com/shadow-maint/shadow/commit/3ec32f9975f262073f8fbdecd2bfaee4a1d3db48
 Patch26: shadow-4.9-subordinateio-compare-owner-ID.patch
+# https://github.com/shadow-maint/shadow/commit/0593b330d8413e9694b5d6783bb90974c9b141c5
+# https://github.com/shadow-maint/shadow/commit/45d674621918664c8736f94f862e86bddf4c3fd4
+Patch27: shadow-4.9-badname-special-characters.patch
 
 ### Dependencies ###
 Requires: audit-libs >= 1.6.5
@@ -158,6 +161,7 @@ Development files for shadow-utils-subid.
 %patch24 -p1 -b .groupdel-fix-sigsegv-when-passwd-does-not-exist
 %patch25 -p1 -b .useradd-modify-check-ID-range-for-system-users
 %patch26 -p1 -b .subordinateio-compare-owner-ID
+%patch27 -p1 -b .badname-special-characters
 
 iconv -f ISO88591 -t utf-8  doc/HOWTO > doc/HOWTO.utf8
 cp -f doc/HOWTO.utf8 doc/HOWTO
@@ -328,6 +332,9 @@ rm -f $RPM_BUILD_ROOT/%{_libdir}/libsubid.la
 %{_libdir}/libsubid.so
 
 %changelog
+* Wed Sep 28 2022 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.9-6
+- Change "badnames" to "badname" as this is the accepted option name. Resolves: #2076819
+
 * Thu Jul 21 2022 Iker Pedrosa <ipedrosa@redhat.com> - 2:4.9-5
 - subordinateio: also compare the owner ID. Resolves: #2109410
 
